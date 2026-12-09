@@ -109,9 +109,10 @@ variable "eip_allocation_ids" {
 }
 
 variable "associate_public_ip_address" {
-  description = "Whether to associate an ephemeral public IP address with the NAT instance's network interface. Set to false for NAT instances in subnets that do not route to an internet gateway (e.g. NAT towards a transit gateway); the instance then needs another path (e.g. VPC endpoints) for SSM/CloudWatch."
+  description = "Whether to associate an ephemeral public IP address with the NAT instance's primary network interface. If false, the instance must reach the EC2 API another way (EC2 interface VPC endpoint, or a transit gateway/Direct Connect route), otherwise it cannot attach its ENI or EIP and will not forward traffic. SSM and CloudWatch need the same."
   type        = bool
   default     = true
+  nullable    = false
 }
 
 variable "attach_ssm_policy" {

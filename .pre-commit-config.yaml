@@ -6,4 +6,4 @@ repos:
       entry: bash -c 'terraform fmt -recursive >/dev/null'
       language: system
       pass_filenames: false
-      stages: [commit]
+      stages: [pre-commit]
